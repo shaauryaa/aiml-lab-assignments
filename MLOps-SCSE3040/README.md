@@ -35,6 +35,7 @@ notebooks, briefs and datasets stay in the course repo above.
 | P08 | Packing the Service into a Container | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P08-docker/README.md) · [P08.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P08-docker/P08.ipynb) | [P08_S24CSEU0497.ipynb](P08_S24CSEU0497.ipynb) | [P08_docker/](P08_docker) · [PDF submission](SCSE3040_P08_S24CSEU0497.pdf) | 9 / 9 PASS |
 | P09 | Describing the Service to a Cluster | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P09-kubernetes/README.md) · [P09.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P09-kubernetes/P09.ipynb) | [P09_S24CSEU0497.ipynb](P09_S24CSEU0497.ipynb) | [P09_kubernetes/](P09_kubernetes) · [PDF submission](SCSE3040_P09_S24CSEU0497.pdf) | 10 / 10 PASS |
 | P10 | Logs You Can Actually Search | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P10-logging/README.md) · [P10.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P10-logging/P10.ipynb) | [P10_S24CSEU0497.ipynb](P10_S24CSEU0497.ipynb) | [service.log](P10_logging/service.log) · [PDF submission](SCSE3040_P10_S24CSEU0497.pdf) | 8 / 8 PASS |
+| P11 | A Robot That Checks Your Work | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P11-ci/README.md) · [P11.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P11-ci/P11.ipynb) | [P11_S24CSEU0497.ipynb](P11_S24CSEU0497.ipynb) | [ci.yml](P11_ci/.github/workflows/ci.yml) · [PDF submission](SCSE3040_P11_S24CSEU0497.pdf) | 10 / 10 PASS |
 
 P08–P13 are listed in the [course README](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/README.md)
 and are not solved yet. This table gets a row as each one lands.
@@ -331,3 +332,11 @@ Kubernetes cluster in Docker Desktop, where all three pods reached Running.
 line (42 lines: service start, 38 served predictions, 2 failures, and one order with the
 customer details masked by a one-way hash). The notebook then answers questions from it
 with code, such as the fraction of predictions slower than 100 ms.
+
+## P11 --- A Robot That Checks Your Work
+
+`P11_ci/` is the small project the pipeline checks (`orders.py`, `test_orders.py`, `config.yaml`,
+`requirements.txt`) and its GitHub Actions workflow `.github/workflows/ci.yml` (six steps: checkout,
+set up Python, install, run the tests, check the config, check the module imports). The pipeline was
+rehearsed locally: green, then red at the test step after a deliberate bug, then green again.
+When the workflow is rewritten with PyYAML the `on:` key comes back as `true:`, so T2 restores it.
