@@ -36,6 +36,7 @@ notebooks, briefs and datasets stay in the course repo above.
 | P09 | Describing the Service to a Cluster | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P09-kubernetes/README.md) · [P09.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P09-kubernetes/P09.ipynb) | [P09_S24CSEU0497.ipynb](P09_S24CSEU0497.ipynb) | [P09_kubernetes/](P09_kubernetes) · [PDF submission](SCSE3040_P09_S24CSEU0497.pdf) | 10 / 10 PASS |
 | P10 | Logs You Can Actually Search | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P10-logging/README.md) · [P10.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P10-logging/P10.ipynb) | [P10_S24CSEU0497.ipynb](P10_S24CSEU0497.ipynb) | [service.log](P10_logging/service.log) · [PDF submission](SCSE3040_P10_S24CSEU0497.pdf) | 8 / 8 PASS |
 | P11 | A Robot That Checks Your Work | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P11-ci/README.md) · [P11.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P11-ci/P11.ipynb) | [P11_S24CSEU0497.ipynb](P11_S24CSEU0497.ipynb) | [ci.yml](P11_ci/.github/workflows/ci.yml) · [PDF submission](SCSE3040_P11_S24CSEU0497.pdf) | 10 / 10 PASS |
+| P12 | A Pipeline You Can Re-run | [brief](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P12-pipeline/README.md) · [P12.ipynb](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/P12-pipeline/P12.ipynb) | [P12_S24CSEU0497.ipynb](P12_S24CSEU0497.ipynb) | [daily_report.txt](P12_pipeline/daily_report.txt) · [PDF submission](SCSE3040_P12_S24CSEU0497.pdf) | 8 / 8 PASS |
 
 P08–P13 are listed in the [course README](https://github.com/Bennett-MLOps-Lab/SCSE3040-Lab/blob/main/README.md)
 and are not solved yet. This table gets a row as each one lands.
@@ -340,3 +341,10 @@ with code, such as the fraction of predictions slower than 100 ms.
 set up Python, install, run the tests, check the config, check the module imports). The pipeline was
 rehearsed locally: green, then red at the test step after a deliberate bug, then green again.
 When the workflow is rewritten with PyYAML the `on:` key comes back as `true:`, so T2 restores it.
+
+## P12 --- A Pipeline You Can Re-run
+
+`P12_pipeline/` holds what the pipeline writes: `daily_report.txt` (rows and test MAE),
+`model.joblib` (saved by the `save_model` task added in T1) and `bad_orders.csv` (the corrupted
+data Step 7 uses). The pipeline is a dependency graph run in the order a topological sort derives;
+it re-runs idempotently, and when `validate` rejects bad data every later task is skipped.
